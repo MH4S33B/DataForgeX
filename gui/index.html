@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataForgeX - Secure File Wiping & Data Recovery</title>
+    <meta name="description" content="Military-grade secure file wiping and advanced data recovery tool">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber': {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        'dark': {
+                            900: '#0a0a0f',
+                            800: '#12121a',
+                            700: '#1a1a24',
+                            600: '#22222e',
+                            500: '#2a2a38',
+                        }
+                    },
+                    fontFamily: {
+                        'mono': ['JetBrains Mono', 'Fira Code', 'monospace'],
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                        'scan': 'scan 2s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Custom Animations */
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(20, 184, 166, 0.3), 0 0 40px rgba(20, 184, 166, 0.1);
+            }
+
+            to {
+                box-shadow: 0 0 30px rgba(20, 184, 166, 0.5), 0 0 60px rgba(20, 184, 166, 0.2);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes scan {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100vh);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(20, 184, 166, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+            }
+        }
+
+        @keyframes slide-in-right {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slide-in-up {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade-in-scale {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes matrix-rain {
+
+            0%,
+            100% {
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes border-glow {
+
+            0%,
+            100% {
+                border-color: rgba(20, 184, 166, 0.3);
+            }
+
+            50% {
+                border-color: rgba(20, 184, 166, 0.8);
+            }
+        }
+
+        /* Animation utility classes */
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        .animate-pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+
+        .animate-slide-in-right {
+            animation: slide-in-right 0.5s ease-out;
+        }
+
+        .animate-slide-in-up {
+            animation: slide-in-up 0.5s ease-out;
+        }
+
+        .animate-fade-in-scale {
+            animation: fade-in-scale 0.4s ease-out;
+        }
+
+        .animate-border-glow {
+            animation: border-glow 2s ease-in-out infinite;
+        }
+
+        /* Hover lift effect */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(20, 184, 166, 0.2);
+        }
+
+        /* Browse button special style */
+        .browse-btn-special {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .browse-btn-special::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .browse-btn-special:hover::before {
+            left: 100%;
+        }
+
+        .browse-btn-special:hover {
+            border-color: rgba(20, 184, 166, 0.8);
+            box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+        }
+
+        /* Card entrance animations */
+        .glass-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        /* Input focus animation */
+        .input-cyber {
+            transition: all 0.3s ease;
+        }
+
+        .input-cyber:focus {
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2), 0 0 20px rgba(20, 184, 166, 0.1);
+        }
+
+        /* Staggered animation delays */
+        .stagger-1 {
+            animation-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            animation-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            animation-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            animation-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            animation-delay: 0.5s;
+        }
+
+        .stagger-6 {
+            animation-delay: 0.6s;
+        }
+
+        /* Background Effects */
+        .bg-grid {
+            background-image:
+                linear-gradient(rgba(20, 184, 166, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .bg-gradient-radial {
+            background: radial-gradient(ellipse at top, rgba(20, 184, 166, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(26, 26, 36, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-dark {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 26, 36, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(20, 184, 166, 0.5);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(20, 184, 166, 0.7);
+        }
+
+        /* Terminal Style */
+        .terminal {
+            background: linear-gradient(180deg, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.98) 100%);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .terminal-line::before {
+            content: '>';
+            color: #14b8a6;
+            margin-right: 8px;
+        }
+
+        /* Progress Bar Glow */
+        .progress-glow {
+            box-shadow: 0 0 20px rgba(20, 184, 166, 0.5);
+        }
+
+        /* Scanline Effect */
+        .scanline::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.2), transparent);
+            animation: scanline 3s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Button Hover Effects */
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(20, 184, 166, 0.4), inset 0 0 20px rgba(20, 184, 166, 0.1);
+        }
+
+        .btn-danger-glow:hover {
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.4), inset 0 0 20px rgba(239, 68, 68, 0.1);
+        }
+
+        /* Radio Button Custom */
+        .radio-cyber:checked+label {
+            border-color: #14b8a6;
+            background: rgba(20, 184, 166, 0.1);
+        }
+
+        .radio-cyber:checked+label .radio-dot {
+            background: #14b8a6;
+            box-shadow: 0 0 10px #14b8a6;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 12px;
+            background: rgba(10, 10, 15, 0.95);
+            color: #fff;
+            font-size: 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(20, 184, 166, 0.3);
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+            bottom: calc(100% + 8px);
+        }
+
+        /* Page Transitions */
+        .page {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        /* Hexagon Pattern */
+        .hex-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.03'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* ============================================
+           Light Theme - Muted & Professional
+           NOT bright white - uses warm grays
+           ============================================ */
+        body.light-theme {
+            --bg-primary: #2d3748;
+            --bg-secondary: #3d4a5c;
+            --bg-card: #4a5568;
+            --bg-input: #4a5568;
+            --border-color: #5a6577;
+            --text-primary: #f7fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #cbd5e0;
+            --cyber-accent: #38d9a9;
+        }
+
+        body.light-theme {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%) !important;
+            color: var(--text-primary) !important;
+        }
+
+        /* Card backgrounds */
+        body.light-theme .bg-dark-900 {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%) !important;
+        }
+
+        body.light-theme .bg-dark-800,
+        body.light-theme .bg-dark-700 {
+            background-color: var(--bg-secondary) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        body.light-theme .bg-dark-600 {
+            background-color: var(--bg-input) !important;
+        }
+
+        /* Glass effect */
+        body.light-theme .glass,
+        body.light-theme .glass-dark {
+            background: rgba(45, 55, 72, 0.9) !important;
+            border-color: var(--border-color) !important;
+            backdrop-filter: blur(12px) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* Text colors */
+        body.light-theme .text-gray-100,
+        body.light-theme .text-white {
+            color: var(--text-primary) !important;
+        }
+
+        body.light-theme .text-gray-400 {
+            color: var(--text-secondary) !important;
+        }
+
+        body.light-theme .text-gray-500,
+        body.light-theme .text-gray-600 {
+            color: var(--text-muted) !important;
+        }
+
+        /* Grid and gradients */
+        body.light-theme .bg-grid {
+            background-image:
+                linear-gradient(rgba(13, 148, 136, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13, 148, 136, 0.04) 1px, transparent 1px) !important;
+        }
+
+        body.light-theme .bg-gradient-radial {
+            background: radial-gradient(ellipse at top, rgba(13, 148, 136, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.05) 0%, transparent 50%) !important;
+        }
+
+        /* Terminal stays dark for readability */
+        body.light-theme .terminal {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        body.light-theme .terminal .text-gray-400,
+        body.light-theme .terminal .text-gray-500,
+        body.light-theme .terminal .text-gray-600 {
+            color: #94a3b8 !important;
+        }
+
+        /* Inputs */
+        body.light-theme input,
+        body.light-theme select {
+            background-color: var(--bg-input) !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+
+        body.light-theme input:focus,
+        body.light-theme select:focus {
+            border-color: var(--cyber-accent) !important;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15) !important;
+        }
+
+        body.light-theme input::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        /* Borders */
+        body.light-theme .border-white\/5,
+        body.light-theme .border-white\/10 {
+            border-color: var(--border-color) !important;
+        }
+
+        /* Cyber accent backgrounds */
+        body.light-theme .bg-cyber-500\/10,
+        body.light-theme .bg-cyber-500\/20 {
+            background-color: rgba(56, 217, 169, 0.15) !important;
+        }
+
+        /* Keep floating orbs slightly visible */
+        body.light-theme .fixed.bg-cyber-500\/10,
+        body.light-theme .fixed.bg-purple-500\/10 {
+            opacity: 0.4 !important;
+        }
+
+        /* Hex pattern */
+        body.light-theme .hex-pattern {
+            opacity: 0.5 !important;
+        }
+
+        /* Scrollbar */
+        body.light-theme ::-webkit-scrollbar-track {
+            background: #1a202c;
+        }
+
+        body.light-theme ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        body.light-theme ::-webkit-scrollbar-thumb:hover {
+            background: #5a6577;
+        }
+
+        /* Headings */
+        body.light-theme h1,
+        body.light-theme h2,
+        body.light-theme h3,
+        body.light-theme h4 {
+            color: var(--text-primary) !important;
+        }
+
+        /* Buttons and interactive elements */
+        body.light-theme .nav-item:hover,
+        body.light-theme button:hover {
+            background-color: rgba(56, 217, 169, 0.15) !important;
+        }
+
+        body.light-theme .nav-item.active {
+            background-color: rgba(56, 217, 169, 0.2) !important;
+        }
+
+        /* Progress bars and indicators */
+        body.light-theme .relative.h-2.bg-dark-700 {
+            background-color: var(--bg-input) !important;
+        }
+
+        /* Stat cards - keep their gradient colors */
+        body.light-theme [class*="from-cyber-500\/10"],
+        body.light-theme [class*="from-purple-500\/10"],
+        body.light-theme [class*="from-pink-500\/10"],
+        body.light-theme [class*="from-blue-500\/10"] {
+            background: var(--bg-secondary) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        /* Gradient text visibility */
+        body.light-theme .bg-gradient-to-r {
+            color: var(--cyber-accent) !important;
+            background: none !important;
+            -webkit-text-fill-color: var(--cyber-accent) !important;
+        }
+
+        /* Theme transition */
+        body {
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.light-theme * {
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-dark-900 text-gray-100 font-sans min-h-screen overflow-x-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 bg-grid pointer-events-none"></div>
+    <div class="fixed inset-0 bg-gradient-radial pointer-events-none"></div>
+    <div class="fixed inset-0 hex-pattern pointer-events-none opacity-50"></div>
+
+    <!-- Floating Orbs -->
+    <div
+        class="fixed top-1/4 left-1/4 w-96 h-96 bg-cyber-500/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none">
+    </div>
+    <div class="fixed bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none"
+        style="animation-delay: 2s;"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <img src="logo.png" alt="DataForgeX Logo" class="w-10 h-10 rounded-xl animate-glow">
+                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-cyber-400 rounded-full animate-ping"></div>
+                    </div>
+                    <div>
+                        <h1
+                            class="text-xl font-bold bg-gradient-to-r from-cyber-400 to-cyan-400 bg-clip-text text-transparent">
+                            DataForgeX
+                        </h1>
+                        <p class="text-[10px] text-gray-500 -mt-1 tracking-wider">FORENSIC SUITE</p>
+                    </div>
+                </div>
+
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center gap-1">
+                    <button
+                        class="nav-item active px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2"
+                        data-page="home">
+                        <i class="fas fa-terminal text-cyber-400"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button
+                        class="nav-item px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2"
+                        data-page="wipe">
+                        <i class="fas fa-fire-flame-curved text-orange-400"></i>
+                        <span>Secure Wipe</span>
+                    </button>
+                    <button
+                        class="nav-item px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2"
+                        data-page="recovery">
+                        <i class="fas fa-magnifying-glass-chart text-emerald-400"></i>
+                        <span>Recovery</span>
+                    </button>
+                    <button
+                        class="nav-item px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2"
+                        data-page="settings">
+                        <i class="fas fa-sliders text-purple-400"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <button id="theme-toggle-btn"
+                        class="w-10 h-10 rounded-lg bg-dark-600 hover:bg-cyber-500/20 flex items-center justify-center transition-all duration-300 hover:scale-110 tooltip"
+                        data-tip="Toggle Theme" onclick="toggleTheme()">
+                        <i class="fas fa-moon text-gray-400 hover:text-cyber-400" id="theme-icon"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                    class="md:hidden w-10 h-10 rounded-lg bg-dark-600 flex items-center justify-center">
+                    <i class="fas fa-bars text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-dark border-t border-white/5 px-4 py-4 space-y-2">
+            <button
+                class="nav-item active w-full px-4 py-3 rounded-lg text-sm font-medium transition-all flex items-center gap-3"
+                data-page="home">
+                <i class="fas fa-terminal text-cyber-400"></i> Dashboard
+            </button>
+            <button
+                class="nav-item w-full px-4 py-3 rounded-lg text-sm font-medium transition-all flex items-center gap-3"
+                data-page="wipe">
+                <i class="fas fa-fire-flame-curved text-orange-400"></i> Secure Wipe
+            </button>
+            <button
+                class="nav-item w-full px-4 py-3 rounded-lg text-sm font-medium transition-all flex items-center gap-3"
+                data-page="recovery">
+                <i class="fas fa-magnifying-glass-chart text-emerald-400"></i> Recovery
+            </button>
+            <button
+                class="nav-item w-full px-4 py-3 rounded-lg text-sm font-medium transition-all flex items-center gap-3"
+                data-page="settings">
+                <i class="fas fa-sliders text-purple-400"></i> Settings
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <section id="home-page" class="page active">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden rounded-3xl glass p-8 md:p-12 mb-8">
+                <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-cyber-500/10 to-transparent">
+                </div>
+                <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-cyber-500/20 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="text-center md:text-left">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyber-500/10 border border-cyber-500/30 mb-6">
+                            <span class="w-2 h-2 bg-cyber-400 rounded-full animate-pulse"></span>
+                            <span class="text-cyber-400 text-sm font-medium">System Online</span>
+                        </div>
+
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                            <span
+                                class="bg-gradient-to-r from-white via-cyber-200 to-cyber-400 bg-clip-text text-transparent">
+                                DataForgeX
+                            </span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-400 mb-2">Forensic Data Suite v1.0.0</p>
+                        <p class="text-sm text-gray-500 mb-8">You Decide What Survives.</p>
+
+                        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                            <button onclick="switchPage('wipe')"
+                                class="group px-6 py-3 bg-gradient-to-r from-red-500 to-orange-500 rounded-xl font-semibold text-white transition-all duration-300 hover:scale-105 btn-danger-glow flex items-center gap-2">
+                                <i class="fas fa-fire-flame-curved"></i>
+                                Secure Wipe
+                                <i
+                                    class="fas fa-arrow-right opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1"></i>
+                            </button>
+                            <button onclick="switchPage('recovery')"
+                                class="group px-6 py-3 bg-gradient-to-r from-cyber-500 to-emerald-500 rounded-xl font-semibold text-white transition-all duration-300 hover:scale-105 btn-glow flex items-center gap-2">
+                                <i class="fas fa-magnifying-glass"></i>
+                                Data Recovery
+                                <i
+                                    class="fas fa-arrow-right opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hidden lg:block relative">
+                        <div class="w-64 h-64 relative animate-float">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-br from-cyber-400/20 to-purple-500/20 rounded-3xl rotate-6">
+                            </div>
+                            <div class="absolute inset-0 glass rounded-3xl flex items-center justify-center">
+                                <i class="fas fa-shield-halved text-8xl text-cyber-400/50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="glass glass-card rounded-2xl p-6 text-center hover-lift animate-slide-in-up stagger-1">
+                    <div
+                        class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-500/20 flex items-center justify-center animate-pulse-ring">
+                        <i class="fas fa-fire text-2xl text-red-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">4</h3>
+                    <p class="text-sm text-gray-500">Wipe Methods</p>
+                </div>
+                <div class="glass glass-card rounded-2xl p-6 text-center hover-lift animate-slide-in-up stagger-2">
+                    <div
+                        class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-cyber-500/20 to-emerald-500/20 flex items-center justify-center">
+                        <i class="fas fa-file-shield text-2xl text-cyber-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">12</h3>
+                    <p class="text-sm text-gray-500">File Types</p>
+                </div>
+                <div class="glass glass-card rounded-2xl p-6 text-center hover-lift animate-slide-in-up stagger-3">
+                    <div
+                        class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+                        <i class="fas fa-microchip text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">x64</h3>
+                    <p class="text-sm text-gray-500">Assembly</p>
+                </div>
+                <div class="glass glass-card rounded-2xl p-6 text-center hover-lift animate-slide-in-up stagger-4">
+                    <div
+                        class="w-12 h-12 mx-auto mb-4 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center">
+                        <i class="fas fa-bolt text-2xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-1">64KB</h3>
+                    <p class="text-sm text-gray-500">Buffer Size</p>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <i class="fas fa-cubes text-cyber-400"></i>
+                Core Capabilities
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Feature Card 1 -->
+                <div
+                    class="group glass rounded-2xl p-6 hover:border-cyber-500/30 transition-all duration-500 hover:scale-[1.02]">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-user-shield text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Military-Grade Wiping</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        4 secure wiping algorithms including DoD 5220.22-M and Gutmann 35-pass for unrecoverable data
+                        destruction.
+                    </p>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div
+                    class="group glass rounded-2xl p-6 hover:border-cyber-500/30 transition-all duration-500 hover:scale-[1.02]">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyber-500 to-emerald-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-file-medical text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Signature Carving</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Advanced recovery for JPEG, PNG, PDF, ZIP, ELF, and PE executables using magic byte detection.
+                    </p>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div
+                    class="group glass rounded-2xl p-6 hover:border-cyber-500/30 transition-all duration-500 hover:scale-[1.02]">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-microchip text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">x86_64 Assembly</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Performance-critical operations implemented in optimized NASM assembly with LFSR PRNG.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Start -->
+            <div class="glass rounded-2xl p-8">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-rocket text-cyber-400"></i>
+                    Quick Start Guide
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-500 to-emerald-500 flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold">1</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Select Operation</h4>
+                            <p class="text-sm text-gray-400">Choose Secure Wipe or Data Recovery from the navigation.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold">2</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Configure Target</h4>
+                            <p class="text-sm text-gray-400">Select file to wipe or device to scan for recovery.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+                            <span class="text-white font-bold">3</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Execute & Monitor</h4>
+                            <p class="text-sm text-gray-400">Start the operation and monitor real-time progress.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Credits -->
+            <div class="text-center mt-8 text-gray-500 text-sm">
+                <p>Created by <span class="text-cyber-400">Muhammad Haseeb</span>, <span class="text-cyber-400">Ahmad
+                        Saleem</span> & <span class="text-cyber-400">Ahtesham Hussain</span></p>
+            </div>
+        </section>
+
+        <!-- ==================== WIPE PAGE ==================== -->
+        <section id="wipe-page" class="page">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2 flex items-center gap-3">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
+                        <i class="fas fa-fire-flame-curved text-white"></i>
+                    </div>
+                    Secure File Wiping
+                </h1>
+                <p class="text-gray-400">Permanently destroy files using military-grade algorithms. This operation is
+                    irreversible.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Left Column: File Selection & Method -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- File Selection -->
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <i class="fas fa-file-import text-cyber-400"></i>
+                            Target File
+                        </h3>
+                        <div class="flex gap-3">
+                            <input type="text" id="filepath" placeholder="/path/to/sensitive/file.txt"
+                                class="flex-1 bg-dark-700 border border-dark-500 rounded-xl px-4 py-3 text-gray-200 font-mono text-sm focus:outline-none focus:border-cyber-500 focus:ring-2 focus:ring-cyber-500/20 transition-all placeholder:text-gray-600">
+                            <button id="browse-btn"
+                                class="px-5 py-3 bg-dark-600 hover:bg-dark-500 border border-dark-500 rounded-xl font-medium transition-all flex items-center gap-2 hover:border-cyber-500/50">
+                                <i class="fas fa-folder-open text-cyber-400"></i>
+                                Browse
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Wipe Method Selection -->
+                    <div class="glass rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <i class="fas fa-shield-halved text-cyber-400"></i>
+                            Wipe Algorithm
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <!-- Method 1 -->
+                            <div>
+                                <input type="radio" id="method-0" name="wipe-method" value="0" checked
+                                    class="hidden radio-cyber">
+                                <label for="method-0"
+                                    class="block p-4 rounded-xl border-2 border-dark-500 cursor-pointer transition-all hover:border-cyber-500/50">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div
+                                            class="w-4 h-4 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                                            <div class="radio-dot w-2 h-2 rounded-full transition-all"></div>
+                                        </div>
+                                        <span class="font-semibold text-white">Single Pass (Zeros)</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 ml-7">Fastest option • 1 pass • Basic security</p>
+                                </label>
+                            </div>
+
+                            <!-- Method 2 -->
+                            <div>
+                                <input type="radio" id="method-1" name="wipe-method" value="1"
+                                    class="hidden radio-cyber">
+                                <label for="method-1"
+                                    class="block p-4 rounded-xl border-2 border-dark-500 cursor-pointer transition-all hover:border-cyber-500/50">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div
+                                            class="w-4 h-4 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                                            <div class="radio-dot w-2 h-2 rounded-full transition-all"></div>
+                                        </div>
+                                        <span class="font-semibold text-white">Single Pass (Random)</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 ml-7">Fast • 1 pass • LFSR random data</p>
+                                </label>
+                            </div>
+
+                            <!-- Method 3 -->
+                            <div>
+                                <input type="radio" id="method-2" name="wipe-method" value="2"
+                                    class="hidden radio-cyber">
+                                <label for="method-2"
+                                    class="block p-4 rounded-xl border-2 border-dark-500 cursor-pointer transition-all hover:border-cyber-500/50">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div
+                                            class="w-4 h-4 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                                            <div class="radio-dot w-2 h-2 rounded-full transition-all"></div>
+                                        </div>
+                                        <span class="font-semibold text-white">DoD 5220.22-M</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 ml-7">Military standard • 3 passes</p>
+                                </label>
+                            </div>
+
+                            <!-- Method 4 -->
+                            <div>
+                                <input type="radio" id="method-3" name="wipe-method" value="3"
+                                    class="hidden radio-cyber">
+                                <label for="method-3"
+                                    class="block p-4 rounded-xl border-2 border-dark-500 cursor-pointer transition-all hover:border-cyber-500/50">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div
+                                            class="w-4 h-4 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                                            <div class="radio-dot w-2 h-2 rounded-full transition-all"></div>
+                                        </div>
+                                        <span class="font-semibold text-white">Gutmann Algorithm</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 ml-7">Maximum security • 35 passes</p>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-4">
+                        <button id="start-wipe-btn"
+                            class="flex-1 sm:flex-none px-8 py-4 bg-gradient-to-r from-red-500 to-orange-500 rounded-xl font-bold text-white transition-all duration-300 hover:scale-105 btn-danger-glow flex items-center justify-center gap-3">
+                            <i class="fas fa-fire text-xl"></i>
+                            <span>START SECURE WIPE</span>
+                        </button>
+                        <button id="clear-wipe-log"
+                            class="px-6 py-4 bg-dark-600 hover:bg-dark-500 border border-dark-500 rounded-xl font-medium transition-all flex items-center gap-2">
+                            <i class="fas fa-broom"></i>
+                            Clear Log
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div id="wipe-progress-container" class="hidden glass rounded-2xl p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium text-gray-400">Wiping in progress...</span>
+                            <span id="wipe-progress-text" class="text-sm font-mono text-cyber-400">0%</span>
+                        </div>
+                        <div class="h-3 bg-dark-700 rounded-full overflow-hidden">
+                            <div id="wipe-progress"
+                                class="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full transition-all duration-300 progress-glow"
+                                style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Log Output -->
+                <div class="glass rounded-2xl p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold flex items-center gap-2">
+                            <i class="fas fa-terminal text-cyber-400"></i>
+                            Operation Log
+                        </h3>
+                        <button id="autoscroll-toggle"
+                            class="px-3 py-1 text-xs bg-cyber-500/20 text-cyber-400 rounded-lg border border-cyber-500/30 hover:bg-cyber-500/30 transition-all">
+                            <i class="fas fa-anchor mr-1"></i> Auto-scroll
+                        </button>
+                    </div>
+                    <div id="wipe-log"
+                        class="flex-1 min-h-[300px] max-h-[500px] terminal rounded-xl p-4 overflow-y-auto font-mono text-sm space-y-1">
+                        <div class="text-gray-500">[SYS] DataForgeX Wiper Module Initialized</div>
+                        <div class="text-cyber-400">[RDY] Awaiting target file selection...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Banner -->
+            <div class="mt-6 glass rounded-2xl p-5 border-l-4 border-red-500 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-triangle-exclamation text-red-400 text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-red-400 mb-1">CRITICAL WARNING</h4>
+                    <p class="text-sm text-gray-400">File wiping is <strong class="text-white">PERMANENT</strong> and
+                        <strong class="text-white">IRREVERSIBLE</strong>. Wiped data cannot be recovered by any means.
+                        Always verify your target file before proceeding.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RECOVERY PAGE ==================== -->
+        <section id="recovery-page" class="page">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2 flex items-center gap-3">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyber-500 to-emerald-500 flex items-center justify-center">
+                        <i class="fas fa-magnifying-glass-chart text-white"></i>
+                    </div>
+                    Data Recovery
+                </h1>
+                <p class="text-gray-400">Scan disks and recover deleted files using advanced signature carving
+                    techniques.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Left Column -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Device Selection -->
+                    <div class="glass glass-card rounded-2xl p-6 animate-fade-in-scale">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <i class="fas fa-hard-drive text-cyber-400"></i>
+                            Target Device / Disk Image
+                        </h3>
+                        <div class="flex gap-3 mb-4">
+                            <input type="text" id="device-path" value=""
+                                placeholder="C:\\path\\to\\disk.img or /dev/sda1"
+                                class="flex-1 bg-dark-700 border border-dark-500 rounded-xl px-4 py-3 text-gray-200 font-mono text-sm focus:outline-none focus:border-cyber-500 focus:ring-2 focus:ring-cyber-500/20 transition-all placeholder:text-gray-600 input-cyber">
+                            <button id="browse-device-btn"
+                                class="px-6 py-3 bg-gradient-to-r from-cyber-500/20 to-emerald-500/20 hover:from-cyber-500/30 hover:to-emerald-500/30 border-2 border-cyber-500/50 rounded-xl font-semibold transition-all duration-300 flex items-center gap-2 hover:border-cyber-400 hover:scale-105 browse-btn-special animate-border-glow">
+                                <i class="fas fa-folder-open text-cyber-400 text-lg"></i>
+                                <span class="text-cyber-300">Browse</span>
+                            </button>
+                        </div>
+
+                        <!-- Image File Selection (Similar to Secure Wipe) -->
+                        <div class="mt-4 p-4 bg-dark-700/50 rounded-xl border border-dark-600">
+                            <h4 class="text-sm font-semibold mb-3 flex items-center gap-2 text-gray-300">
+                                <i class="fas fa-file-image text-emerald-400"></i>
+                                Or Select Disk Image File
+                            </h4>
+                            <div class="flex gap-3">
+                                <input type="text" id="image-file-path"
+                                    placeholder="Select a .img, .dd, .raw, or .bin file"
+                                    class="flex-1 bg-dark-800 border border-dark-500 rounded-xl px-4 py-3 text-gray-200 font-mono text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-gray-600 input-cyber">
+                                <button id="browse-image-btn"
+                                    class="px-5 py-3 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/50 rounded-xl font-medium transition-all duration-300 flex items-center gap-2 hover:border-emerald-400 hover:scale-105">
+                                    <i class="fas fa-image text-emerald-400"></i>
+                                    Browse Image
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="mt-4 flex items-center gap-3 px-4 py-3 bg-yellow-500/10 border border-yellow-500/30 rounded-xl">
+                            <i class="fas fa-key text-yellow-400"></i>
+                            <span class="text-sm text-yellow-200">Requires root/sudo for raw disk access</span>
+                        </div>
+                    </div>
+
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-4">
+                        <button id="scan-disk-btn"
+                            class="flex-1 sm:flex-none px-8 py-4 bg-gradient-to-r from-cyber-500 to-emerald-500 rounded-xl font-bold text-white transition-all duration-300 hover:scale-105 btn-glow flex items-center justify-center gap-3">
+                            <i class="fas fa-radar text-xl"></i>
+                            <span>SCAN DEVICE</span>
+                        </button>
+                        <button id="clear-recovery-log"
+                            class="px-6 py-4 bg-dark-600 hover:bg-dark-500 border border-dark-500 rounded-xl font-medium transition-all flex items-center gap-2">
+                            <i class="fas fa-broom"></i>
+                            Clear Log
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div id="recovery-progress-container" class="hidden glass rounded-2xl p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium text-gray-400">Scanning device...</span>
+                            <span id="recovery-progress-text" class="text-sm font-mono text-cyber-400">0%</span>
+                        </div>
+                        <div class="h-3 bg-dark-700 rounded-full overflow-hidden">
+                            <div id="recovery-progress"
+                                class="h-full bg-gradient-to-r from-cyber-500 to-emerald-500 rounded-full transition-all duration-300 progress-glow"
+                                style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results Table -->
+                    <div class="glass rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4 pb-4 border-b border-dark-600">
+                            <h3 class="text-lg font-semibold flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-500/20 to-emerald-500/20 flex items-center justify-center">
+                                    <i class="fas fa-table text-cyber-400"></i>
+                                </div>
+                                <span>Recovery Results</span>
+                            </h3>
+                            <span id="results-count"
+                                class="px-4 py-2 bg-dark-600 text-gray-400 text-sm font-medium rounded-lg flex items-center gap-2">
+                                <i class="fas fa-search"></i>
+                                <span>No results yet</span>
+                            </span>
+                        </div>
+                        <div id="recovery-results">
+                            <div class="text-center py-16">
+                                <div
+                                    class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-dark-600 flex items-center justify-center">
+                                    <i class="fas fa-satellite-dish text-4xl text-dark-500"></i>
+                                </div>
+                                <p class="text-gray-400 font-medium mb-2">No scan results yet</p>
+                                <p class="text-gray-500 text-sm">Click "SCAN DEVICE" to search for recoverable files</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Log -->
+                <div class="glass rounded-2xl p-6 flex flex-col">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-terminal text-cyber-400"></i>
+                        Scan Log
+                    </h3>
+                    <div id="recovery-log"
+                        class="flex-1 min-h-[300px] max-h-[500px] terminal rounded-xl p-4 overflow-y-auto font-mono text-sm space-y-1">
+                        <div class="text-gray-500">[SYS] DataForgeX Recovery Module Initialized</div>
+                        <div class="text-cyber-400">[RDY] Awaiting device selection...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supported Formats -->
+            <div class="mt-6 glass rounded-2xl p-6">
+                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fas fa-file-circle-check text-cyber-400"></i>
+                    Supported File Signatures
+                </h3>
+                <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-image text-2xl text-pink-400 mb-2"></i>
+                        <p class="text-xs font-medium">JPEG</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-image text-2xl text-blue-400 mb-2"></i>
+                        <p class="text-xs font-medium">PNG</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-pdf text-2xl text-red-400 mb-2"></i>
+                        <p class="text-xs font-medium">PDF</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-word text-2xl text-blue-500 mb-2"></i>
+                        <p class="text-xs font-medium">ZIP/DOCX</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-audio text-2xl text-green-400 mb-2"></i>
+                        <p class="text-xs font-medium">MP3</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-audio text-2xl text-cyan-400 mb-2"></i>
+                        <p class="text-xs font-medium">WAV</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-zipper text-2xl text-red-400 mb-2"></i>
+                        <p class="text-xs font-medium">7Z</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-zipper text-2xl text-purple-400 mb-2"></i>
+                        <p class="text-xs font-medium">RAR</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-image text-2xl text-purple-400 mb-2"></i>
+                        <p class="text-xs font-medium">GIF</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fas fa-file-image text-2xl text-orange-400 mb-2"></i>
+                        <p class="text-xs font-medium">BMP</p>
+                    </div>
+                    <div class="p-3 bg-dark-700 rounded-xl text-center hover:bg-dark-600 transition-all">
+                        <i class="fab fa-linux text-2xl text-orange-400 mb-2"></i>
+                        <p class="text-xs font-medium">ELF</p>
+                    </div>
+                    <div class="p-3 bg-dark-700/50 rounded-xl text-center border border-red-500/30">
+                        <i class="fas fa-file-lines text-2xl text-gray-500 mb-2"></i>
+                        <p class="text-xs font-medium text-red-400">TXT ✗</p>
+                    </div>
+                </div>
+                <div
+                    class="mt-4 flex items-center gap-3 px-4 py-3 bg-yellow-500/10 border border-yellow-500/30 rounded-xl">
+                    <i class="fas fa-info-circle text-yellow-400"></i>
+                    <span class="text-sm text-yellow-200"><strong>Note:</strong> TXT files cannot be recovered (no magic
+                        signature). ZIP/DOCX files are detected as ZIP archives - rename .zip to .docx after
+                        recovery.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SETTINGS PAGE ==================== -->
+        <section id="settings-page" class="page">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2 flex items-center gap-3">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-sliders text-white"></i>
+                    </div>
+                    Settings & Information
+                </h1>
+                <p class="text-gray-400">Configuration options and technical documentation.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Wipe Method Comparison -->
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-chart-bar text-cyber-400"></i>
+                        Wipe Method Comparison
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-dark-700 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-gray-600/30 flex items-center justify-center">
+                                    <span class="font-bold text-gray-400">1×</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Single Pass Zeros</p>
+                                    <p class="text-xs text-gray-500">Write zeros once</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="px-3 py-1 bg-yellow-500/20 text-yellow-400 text-xs font-medium rounded-full">Low</span>
+                                <span
+                                    class="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-medium rounded-full">Fast</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-dark-700 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-600/30 flex items-center justify-center">
+                                    <span class="font-bold text-blue-400">1×</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Single Pass Random</p>
+                                    <p class="text-xs text-gray-500">LFSR pseudo-random</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="px-3 py-1 bg-orange-500/20 text-orange-400 text-xs font-medium rounded-full">Medium</span>
+                                <span
+                                    class="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-medium rounded-full">Fast</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-dark-700 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-cyber-600/30 flex items-center justify-center">
+                                    <span class="font-bold text-cyber-400">3×</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium">DoD 5220.22-M</p>
+                                    <p class="text-xs text-gray-500">Military standard</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="px-3 py-1 bg-cyber-500/20 text-cyber-400 text-xs font-medium rounded-full">High</span>
+                                <span
+                                    class="px-3 py-1 bg-yellow-500/20 text-yellow-400 text-xs font-medium rounded-full">Moderate</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-dark-700 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-red-600/30 flex items-center justify-center">
+                                    <span class="font-bold text-red-400">35×</span>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Gutmann Algorithm</p>
+                                    <p class="text-xs text-gray-500">Maximum security</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="px-3 py-1 bg-red-500/20 text-red-400 text-xs font-medium rounded-full">Maximum</span>
+                                <span
+                                    class="px-3 py-1 bg-red-500/20 text-red-400 text-xs font-medium rounded-full">Slow</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Specs -->
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-microchip text-cyber-400"></i>
+                        Technical Implementation
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-dark-700 rounded-xl">
+                            <i class="fas fa-check-circle text-cyber-400"></i>
+                            <span class="text-sm"><strong class="text-white">Core:</strong> C++20 with x86_64 NASM
+                                Assembly</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-dark-700 rounded-xl">
+                            <i class="fas fa-check-circle text-cyber-400"></i>
+                            <span class="text-sm"><strong class="text-white">PRNG:</strong> Linear Feedback Shift
+                                Register</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-dark-700 rounded-xl">
+                            <i class="fas fa-check-circle text-cyber-400"></i>
+                            <span class="text-sm"><strong class="text-white">Buffer:</strong> 64KB optimized I/O
+                                blocks</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-dark-700 rounded-xl">
+                            <i class="fas fa-check-circle text-cyber-400"></i>
+                            <span class="text-sm"><strong class="text-white">Carving:</strong> Signature-based file
+                                recovery</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-dark-700 rounded-xl">
+                            <i class="fas fa-check-circle text-cyber-400"></i>
+                            <span class="text-sm"><strong class="text-white">Server:</strong> Custom HTTP with
+                                threading</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-dark-700 rounded-xl">
+                            <i class="fas fa-check-circle text-cyber-400"></i>
+                            <span class="text-sm"><strong class="text-white">Platform:</strong> Linux/Windows
+                                x86_64</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="mt-6 glass rounded-2xl p-8 text-center">
+                <div
+                    class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-cyber-500 to-purple-500 flex items-center justify-center">
+                    <i class="fas fa-shield-halved text-4xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">DataForgeX</h2>
+                <p class="text-gray-400 mb-4">Forensic Data Suite v1.0.0</p>
+                <p class="text-sm text-gray-500 max-w-lg mx-auto">
+                    A high-performance forensic tool combining military-grade secure file wiping with advanced data
+                    recovery capabilities.
+                    Built with C++20 and optimized x86_64 assembly for maximum performance.
+                </p>
+                <div class="flex justify-center gap-4 mt-6">
+                    <a href="https://github.com/MH4S33B" target="_blank"
+                        class="px-4 py-2 bg-dark-600 hover:bg-dark-500 rounded-lg text-sm transition-all flex items-center gap-2">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/mhaseeb211" target="_blank"
+                        class="px-4 py-2 bg-dark-600 hover:bg-dark-500 rounded-lg text-sm transition-all flex items-center gap-2">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

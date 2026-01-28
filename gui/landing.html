@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataForgeX - Secure File Wiping & Data Recovery</title>
+    <meta name="description"
+        content="Military-grade secure file wiping and advanced data recovery tool built with C++20 and x86_64 Assembly">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="landing.css">
+</head>
+
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.png" alt="DataForgeX Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-name">DataForgeX</span>
+                    <span class="logo-tag">FORENSIC SUITE</span>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#tech-stack" class="nav-link">Tech Stack</a>
+                <a href="#usage" class="nav-link">Usage</a>
+                <a href="#team" class="nav-link">Team</a>
+            </div>
+
+            <a href="index.html" class="launch-btn">
+                <span>Launch App</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>SYSTEM ONLINE v1.0.0</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="line1">You Decide</span>
+                <span class="line2">What Survives.</span>
+            </h1>
+
+            <p class="hero-description">
+                Harness the power of DataForgeX for military-grade
+                secure file wiping and advanced data recovery through signature carving.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="index.html" class="btn-primary">
+                    <span>Launch App</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#about" class="btn-secondary">
+                    <span>Learn More</span>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>High-Performance</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Military-Grade</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-microchip"></i>
+                    <span>x86_64 Assembly</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">ABOUT</span>
+                <h2 class="section-title">What is DataForgeX?</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon wipe">
+                        <i class="fas fa-fire-flame-curved"></i>
+                    </div>
+                    <h3>Secure File Wiping</h3>
+                    <p>Permanently destroy sensitive data using 4 military-grade algorithms including DoD 5220.22-M and
+                        Gutmann 35-pass methods. Data wiped with DataForgeX cannot be recovered by any means.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon recovery">
+                        <i class="fas fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3>Data Recovery</h3>
+                    <p>Advanced file carving technology scans raw disk images and devices for recoverable files using
+                        magic byte signatures. Recover JPEG, PNG, PDF, ZIP, ELF, and more.</p>
+                </div>
+
+                <div class="about-card main">
+                    <div class="about-icon main">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>Forensic-Grade Tool</h3>
+                    <p>Built from the ground up for digital forensics professionals, security researchers, and anyone
+                        who needs absolute control over their data's lifecycle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section alt">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">FEATURES</span>
+                <h2 class="section-title">Powerful Capabilities</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>4 Wipe Methods</h3>
+                    <p>Single Pass Zeros, Random LFSR, DoD 5220.22-M, and Gutmann 35-pass algorithms</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <div class="feature-icon"><i class="fas fa-file-shield"></i></div>
+                    <h3>7+ File Signatures</h3>
+                    <p>Recover JPEG, PNG, PDF, ZIP, ELF, GIF, BMP and more file types</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Assembly Optimized</h3>
+                    <p>NASM x86_64 assembly for LFSR PRNG and signature scanning</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">04</div>
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Web Interface</h3>
+                    <p>Modern responsive GUI with real-time progress monitoring</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">05</div>
+                    <div class="feature-icon"><i class="fas fa-server"></i></div>
+                    <h3>HTTP API</h3>
+                    <p>RESTful API endpoints for programmatic access</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">06</div>
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>64KB Buffers</h3>
+                    <p>Optimized I/O with large buffer operations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech-stack" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">TECHNOLOGY</span>
+                <h2 class="section-title">Built With Power</h2>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon cpp"><span>C++</span></div>
+                    <h3>C++20</h3>
+                    <p>Modern C++ with advanced features for type safety and performance</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon asm"><span>ASM</span></div>
+                    <h3>NASM x86_64</h3>
+                    <p>Hand-optimized assembly for critical operations</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon cmake"><i class="fas fa-cogs"></i></div>
+                    <h3>CMake</h3>
+                    <p>Cross-platform build system configuration</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon html"><i class="fab fa-html5"></i></div>
+                    <h3>HTML5/CSS3</h3>
+                    <p>Modern web technologies with Tailwind CSS</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon js"><i class="fab fa-js"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>Vanilla JS for responsive frontend interactions</p>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-icon linux"><i class="fab fa-linux"></i></div>
+                    <h3>Linux x86_64</h3>
+                    <p>Native support for Linux systems</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usage Section -->
+    <section id="usage" class="section alt">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">QUICK START</span>
+                <h2 class="section-title">Get Started in Minutes</h2>
+            </div>
+
+            <div class="usage-steps">
+                <div class="usage-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Install Dependencies</h3>
+                        <div class="code-block">
+                            <code>sudo apt install build-essential cmake nasm g++</code>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="usage-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Build the Project</h3>
+                        <div class="code-block">
+                            <code>mkdir build && cd build && cmake .. && make -j$(nproc)</code>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="usage-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Launch DataForgeX</h3>
+                        <div class="code-block">
+                            <code>./DataForgeX</code>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <p class="step-note">Opens browser automatically at http://localhost:8080</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">DEVELOPERS</span>
+                <h2 class="section-title">Meet the Team</h2>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://cdn-icons-png.flaticon.com/512/16683/16683419.png" alt="Muhammad Haseeb"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3>Muhammad Haseeb</h3>
+                    <p class="team-role"> </p>
+                    <div class="team-socials">
+                        <a href="mailto:mhaseebraja2006@gmail.com" target="_blank" title="Gmail"><i
+                                class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/mhaseeb211" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/MH4S33B" target="_blank" title="GitHub"><i
+                                class="fab fa-github"></i></a>
+                        <a href="https://medium.com/@mh4s33b" target="_blank" title="Medium"><i
+                                class="fab fa-medium"></i></a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4333/4333609.png" alt="Ahmad Saleem"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3>Ahmad Saleem</h3>
+                    <p class="team-role"> </p>
+                    <div class="team-socials">
+                        <a href="mailto:242348@students.au.edu.pk" target="_blank" title="Gmail"><i
+                                class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/ahmad-saleem-23870b351/" target="_blank"
+                            title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4202/4202831.png" alt="Ahtesham Hussain"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3>Ahtesham Hussain</h3>
+                    <p class="team-role"> </p>
+                    <div class="team-socials">
+                        <a href="mailto:242364@students.au.edu.pk" target="_blank" title="Gmail"><i
+                                class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/syedahtshamshah/" target="_blank" title="LinkedIn"><i
+                                class="fab fa-linkedin"></i></a>
+                        <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.png" alt="DataForgeX Logo" class="logo-img" style="width: 36px; height: 36px;">
+                <span>DataForgeX</span>
+            </div>
+            <p>Secure. Recover. Forge Your Data.</p>
+            <p class="copyright">© 2024 DataForgeX. MIT License.</p>
+        </div>
+    </footer>
+
+    <script src="landing.js"></script>
+</body>
+
+</html>
